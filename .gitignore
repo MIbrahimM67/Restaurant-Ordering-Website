@@ -1,0 +1,13 @@
+# Assignment packages and documents
+*.zip
+*.rar
+*.7z
+*.docx
+*.pdf
+
+# Editor/OS files
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

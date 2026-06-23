@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+
+        header {
+            background-color: #333; /* Set your desired background color */
+            padding: 10px;
+            color: #fff; /* Set your desired text color */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            /* Add styles for your logo, such as width, height, etc. */
+        }
+
+        .text {
+            margin: 0 20px; /* Add margin for spacing between logo and text */
+            /* Add styles for your text, such as font-size, font-weight, etc. */
+            font-family: 'Bebas Neue';
+            font-size: 50px;
+            color: #EC3C16;
+        }
+
+        .cart-icon {
+            width: 100px;
+            height: 100px;
+            /* Add styles for your cart icon, such as font-size, color, etc. */
+        }
+
+        .left-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px; /* Add margin for spacing */
+        }
+
+
+        #table-container {
+            display: flex;
+            width: 100%;
+        }
+
+        #left-table {
+            width: 25%;
+            border-collapse: collapse;
+            margin-top: 20px; /* Add margin for spacing */
+        }
+
+        #right-table {
+            width: 75%;
+            border-collapse: collapse;
+            margin-top: 20px; /* Add margin for spacing */
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+
+        td.left-column {
+            cursor: pointer;
+        }
+
+            td.left-column:hover {
+                background-color: #f2f2f2;
+            }
+
+        /* Additional styling for the right table */
+        .right-table {
+            margin-top: 10px; /* Add margin for spacing */
+        }
+
+        #cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cart-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        #cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img style="height:100px;width:100px" src="logo.jpg" alt="Logo">
+        </div>
+        <div class="text">
+            Khaana-Peena
+        </div>
+        <div class="cart-icon">
+            <!-- You can use an icon library or your custom icon for the cart -->
+            <img style="height:100px;width:100px;background-color:" src="cart.png" alt="Cart">
+        </div>
+    </header>
+    <div id="cart-modal">
+        <div id="cart-content">
+            <h2>Shopping Cart</h2>
+            <table id="cart-table">
+                <!-- Cart items will be dynamically added here -->
+            </table>
+            <p>Total: $<span id="total-price">0.00</span></p>
+            <button onclick="proceedToCheckout()">Proceed to Checkout</button>
+            <button onclick="closeCart()">Close</button>
+        </div>
+    </div>
+    <div id="table-container">
+        <table id="left-table">
+            <tr>
+                <th class="left-column">Menu Panel</th>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Majeed')">Majeed</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Chemistry')">Chemistry</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('M-phil')">M-phil</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Hikmat')">Hikmat</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Karachi')">Karachi</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Social')">Social</td>
+            </tr>
+            <tr>
+                <td class="left-column" onclick="displayDetails('Micro')">Micro</td>
+            </tr>
+            <!-- Add more rows as needed -->
+        </table>
+
+        <table id="right-table" class="right-table">
+            <!-- Details will be dynamically updated here based on the selected item -->
+        </table>
+    </div>
+
+    <script>
+
+        function displayDetails(item) {
+            var details = ""; // Initialize details variable
+
+            // Dynamically generate details based on the selected item
+            switch (item) {
+                case 'Majeed':
+                    details = `
+                                    <tr>
+                                        <th>Details for Majeed</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Location:</strong> It is located near the central library by moving towards its right; Majeed huts appear.
+                                            <br><br>
+                                            <strong>Scenery:</strong> It is an open place hut.
+                                            <br><br>
+                                            <strong>Reviews:</strong> 3 out of 5 stars. Often overpopulated, and the service is very bad. It has big space for eating.
+                                            <br><br>
+                                            <strong>Dishes Served:</strong>
+                                            <br><br>
+                                            <strong>Categories:</strong>
+                                            <ul>
+                                                <li>Fast Food</li>
+                                                <li>Traditional Food</li>
+                                                <li>Drinks</li>
+                                            </ul>
+                                            <br><br>
+                                            <strong>Fast Food:</strong>
+                                            <ul>
+                                                <li>Burgers
+                                                    <ul>
+                                                        <li>Andey Wala Burger</li>
+                                                        <li>Patty Burger</li>
+                                                        <li>Zinger Burger</li>
+                                                        <li>Kabab Burger</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Roll Paratha
+                                                    <ul>
+                                                        <li>Chicken Roll Paratha</li>
+                                                        <li>Zinger Roll Paratha</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Fries
+                                                    <ul>
+                                                        <li>Simple Fries</li>
+                                                        <li>Mayo Fries</li>
+                                                        <li>Loaded Fries</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Shawarma
+                                                    <ul>
+                                                        <li>Chicken Shawarma (Small)</li>
+                                                        <li>Chicken Shawarma (Medium)</li>
+                                                        <li>Chicken Shawarma (Large)</li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                            <br><br>
+                                            <strong>Traditional Food:</strong>
+                                            <ul>
+                                                <li>Malai Boti
+                                                    <ul>
+                                                        <li>Full Plate</li>
+                                                        <li>Half Plate</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Chicken Jalfrazi
+                                                    <ul>
+                                                        <li>Full Plate</li>
+                                                        <li>Half Plate</li>
+                                                    </ul>
+                                                </li>
+                                                <!-- Add more traditional food items -->
+                                            </ul>
+                                            <br><br>
+                                            <strong>Drinks:</strong>
+                                            <ul>
+                                                <li>Soft Drink
+                                                    <ul>
+                                                        <li>1 Litre</li>
+                                                        <li>Half Litre</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Cold Drinks
+                                                    <ul>
+                                                        <li>Coke
+                                                            <ul>
+                                                                <li>1 Litre</li>
+                                                                <li>Half Litre</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Marinda
+                                                            <ul>
+                                                                <li>1 Litre</li>
+                                                                <li>Half Litre</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Dew
+                                                            <ul>
+                                                                <li>1 Litre</li>
+                                                                <li>Half Litre</li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li>Tea</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                `;
+                    break;
+
+                case 'Chemistry':
+                    details = `
+                                    <!-- Add details for Chemistry -->
+                                    <!-- Similar to the structure for Majeed -->
+                                `;
+                    break;
+
+                case 'M-phil':
+                    details = `
+                                    <!-- Add details for M-phil -->
+           <tr>
+                                    <th>Details for M-phil</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Location:</strong> It is located near the Main Masjid of Quaid-e-Azam University, which is near Mphil.
+                                        <br><br>
+                                        <strong>Scenery:</strong> It is an open place hut covering a great department of Mphil, with hostels right behind it, having excellent beauty of nature.
+                                        <br><br>
+                                        <strong>Reviews:</strong> 3.5 out of 5 stars. Often overpopulated.
+                                        <br><br>
+                                        <strong>Menu:</strong>
+                                        <br><br>
+                                        <strong>Fast Food:</strong>
+                                        <ul>
+                                            <li>Roll Paratha
+                                                <ul>
+                                                    <li>Chicken Roll Paratha</li>
+                                                    <li>Zinger Roll Paratha</li>
+                                                </ul>
+                                            </li>
+                                            <li>Shawarma
+                                                <ul>
+                                                    <li>Chicken Shawarma (Small)</li>
+                                                    <li>Chicken Shawarma (Medium)</li>
+                                                    <li>Chicken Shawarma (Large)</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <br><br>
+                                        <strong>Traditional Food:</strong>
+                                        <ul>
+                                            <li>Malai Boti
+                                                <ul>
+                                                    <li>Full Plate</li>
+                                                    <li>Half Plate</li>
+                                                </ul>
+                                            </li>
+                                            <li>Chicken Jalfrazi
+                                                <ul>
+                                                    <li>Full Plate</li>
+                                                    <li>Half Plate</li>
+                                                </ul>
+                                            </li>
+                                            <!-- Add more traditional food items -->
+                                        </ul>
+                                        <br><br>
+                                        <strong>Drinks:</strong>
+                                        <ul>
+                                            <li>Soft Drink
+                                                <ul>
+                                                    <li>1 Litre</li>
+                                                    <li>Half Litre</li>
+                                                </ul>
+                                            </li>
+                                            <li>Cold Drinks
+                                                <ul>
+                                                    <li>Coke
+                                                        <ul>
+                                                            <li>1 Litre</li>
+                                                            <li>Half Litre</li>
+                                                        </ul>
+                                                    </li>
+                                                    <li>7up
+                                                        <ul>
+                                                            <li>1 Litre</li>
+                                                            <li>Half Litre</li>
+                                                        </ul>
+                                                    </li>
+                                                    <li>Sting
+                                                        <ul>
+                                                            <li>1 Litre</li>
+                                                            <li>Half Litre</li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li>Tea</li>
+                                            <li>Coffee
+                                                <ul>
+                                                    <li>Black Coffee</li>
+                                                    <li>Cappuccino</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            `;
+                    break;
+
+                // Continue adding cases for other menu items
+                case 'Hikmat':
+                    details = `
+                        <tr>
+                            <th>Details for Hikmat</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Location:</strong> It is located near the pharmacology department near the BS admin office by moving towards the right of the admin office of BS; it appears.
+                                <br><br>
+                                <strong>Scenery:</strong> It is an open plus-covered place hut having excellent beauty of nature.
+                                <br><br>
+                                <strong>Reviews:</strong> 4.5 out of 5 stars. Excellent menu, excellent service.
+                                <br><br>
+                                <strong>Menu:</strong>
+                                <br><br>
+                                <strong>Fast Food:</strong>
+                                <ul>
+                                    <li>Burgers
+                                        <ul>
+                                            <li>Patty Burger</li>
+                                            <li>Zinger Burger</li>
+                                        </ul>
+                                    </li>
+                                    <li>Roll Paratha
+                                        <ul>
+                                            <li>Chicken Roll Paratha</li>
+                                            <li>Zinger Roll Paratha</li>
+                                        </ul>
+                                    </li>
+                                    <li>Shawarma
+                                        <ul>
+                                            <li>Chicken Shawarma (Small)</li>
+                                            <li>Chicken Shawarma (Medium)</li>
+                                            <li>Chicken Shawarma (Large)</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <br><br>
+                                <strong>Traditional Food:</strong>
+                                <ul>
+                                    <!-- Add traditional food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Drinks:</strong>
+                                <ul>
+                                    <li>Soft Drink
+                                        <ul>
+                                            <li>1 Litre</li>
+                                            <li>Half Litre</li>
+                                        </ul>
+                                    </li>
+                                    <li>Cold Drinks
+                                        <ul>
+                                            <li>Coke
+                                                <ul>
+                                                    <li>1 Litre</li>
+                                                    <li>Half Litre</li>
+                                                </ul>
+                                            </li>
+                                            <li>7up
+                                                <ul>
+                                                    <li>1 Litre</li>
+                                                    <li>Half Litre</li>
+                                                </ul>
+                                            </li>
+                                            <li>Sting
+                                                <ul>
+                                                    <li>1 Litre</li>
+                                                    <li>Half Litre</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>Tea</li>
+                                    <li>Coffee
+                                        <ul>
+                                            <li>Black Coffee</li>
+                                            <li>Cappuccino</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    `;
+                    break;
+
+                case 'Karachi':
+                    details = `
+                        <tr>
+                            <th>Details for Karachi</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Location:</strong> It is located on the left side of Hikmat hut, by moving towards the left of Hikmat; it appears.
+                                <br><br>
+                                <strong>Scenery:</strong> It is an open place hut having excellent beauty of nature.
+                                <br><br>
+                                <strong>Reviews:</strong> 3 out of 5 stars. A good place to visit; its biryani is the best.
+                                <br><br>
+                                <strong>Menu:</strong>
+                                <br><br>
+                                <strong>Fast Food:</strong>
+                                <ul>
+                                    <!-- Add fast food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Traditional Food:</strong>
+                                <ul>
+                                    <!-- Add traditional food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Drinks:</strong>
+                                <ul>
+                                    <!-- Add drinks items -->
+                                </ul>
+                            </td>
+                        </tr>
+                    `;
+                    break;
+                case 'Social':
+                    details = `
+                        <tr>
+                            <th>Details for Social</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Location:</strong> It is located near the Transport office; when moving towards the right side of the transport office, it appears.
+                                <br><br>
+                                <strong>Scenery:</strong> It is an open place but covered place hut having excellent beauty of nature.
+                                <br><br>
+                                <strong>Reviews:</strong> 3 out of 5 stars. Often overpopulated, and the service is very bad.
+                                <br><br>
+                                <strong>Menu:</strong>
+                                <br><br>
+                                <strong>Fast Food:</strong>
+                                <ul>
+                                    <li>Burgers
+                                        <ul>
+                                            <li>Patty Burger</li>
+                                            <li>Zinger Burger</li>
+                                        </ul>
+                                    </li>
+                                    <li>Roll Paratha
+                                        <ul>
+                                            <li>Chicken Roll Paratha</li>
+                                            <li>Zinger Roll Paratha</li>
+                                        </ul>
+                                    </li>
+                                    <li>Shawarma
+                                        <ul>
+                                            <li>Chicken Shawarma (Small)</li>
+                                            <li>Chicken Shawarma (Medium)</li>
+                                            <li>Chicken Shawarma (Large)</li>
+                                        </ul>
+                                    </li>
+                                    <li>Macaronis
+                                        <ul>
+                                            <li>Half Plate</li>
+                                            <li>Full Plate</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <br><br>
+                                <strong>Traditional Food:</strong>
+                                <ul>
+                                    <!-- Add traditional food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Drinks:</strong>
+                                <ul>
+                                    <!-- Add drinks items -->
+                                </ul>
+                            </td>
+                        </tr>
+                    `;
+                    break;
+
+                case 'Micro':
+                    details = `
+                        <tr>
+                            <th>Details for Micro</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Location:</strong> It is located near the BS admission office, near the BBA department, at the back of the BBA department; it appears.
+                                <br><br>
+                                <strong>Scenery:</strong> It is an open place hut covering a great department of BBA having excellent beauty of nature.
+                                <br><br>
+                                <strong>Reviews:</strong> 3 out of 5 stars. A good place to visit for Pharm D, BBA, micro students.
+                                <br><br>
+                                <strong>Menu:</strong>
+                                <br><br>
+                                <strong>Fast Food:</strong>
+                                <ul>
+                                    <!-- Add fast food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Traditional Food:</strong>
+                                <ul>
+                                    <!-- Add traditional food items -->
+                                </ul>
+                                <br><br>
+                                <strong>Drinks:</strong>
+                                <ul>
+                                    <!-- Add drinks items -->
+                                </ul>
+                            </td>
+                        </tr>
+                    `;
+                    break;
+
+                // Continue adding cases for other menu items
+
+                default:
+                    details = "<tr><td>No details available</td></tr>";
+                    break;
+            }
+            var cartItems = [];
+
+            function addToCart(dish, price) {
+                // Add the selected dish to the cart
+                cartItems.push({ dish: dish, price: price });
+
+                // Update the cart modal
+                updateCartModal();
+            }
+
+            function updateCartModal() {
+                var cartTable = document.getElementById("cart-table");
+                var totalElement = document.getElementById("total-price");
+
+                // Clear the existing content
+                cartTable.innerHTML = "";
+
+                // Update the cart table with the current items
+                cartItems.forEach(function (item) {
+                    var row = cartTable.insertRow();
+                    var cell1 = row.insertCell(0);
+                    var cell2 = row.insertCell(1);
+
+                    cell1.textContent = item.dish;
+                    cell2.textContent = "$" + item.price.toFixed(2);
+                });
+
+                // Calculate and display the total price
+                var totalPrice = cartItems.reduce(function (acc, item) {
+                    return acc + item.price;
+                }, 0);
+
+                totalElement.textContent = totalPrice.toFixed(2);
+
+                // Show the cart modal
+                document.getElementById("cart-modal").style.display = "flex";
+            }
+
+            function closeCart() {
+                // Hide the cart modal
+                document.getElementById("cart-modal").style.display = "none";
+            }
+
+            function proceedToCheckout() {
+                // You can implement further actions for checkout
+                alert("Proceeding to checkout. Total amount: $" + totalElement.textContent);
+            // Update the right table with the details
+            document.getElementById("right-table").innerHTML = details;
+        }
+
+    </script>
+
+</body>
+</html>

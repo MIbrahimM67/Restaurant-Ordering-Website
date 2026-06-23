@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="utf-8" />
+    <title>KhanaPeena </title>
+    <style>
+        hr {
+            height:2px;
+            color:red;
+            background-color: blue;
+        }
+        title {
+            color: red;
+            font-family:'A FOR A';
+        }
+        table {
+            width: 100%;
+        }
+
+
+        th, td {
+            border: 1px solid black; 
+        }
+
+       
+        h1{
+           text-align:center;
+          
+        }
+        body {
+            /* Set the background image */
+            background-image: url('Background.jpg');
+            /* Specify background size, repeat, and other properties */
+            background-size: cover; /* Options: auto, contain, cover, etc. */
+            background-repeat: no-repeat; /* Options: repeat, repeat-x, repeat-y, no-repeat */
+            background-position: center center; /* Options: left top, center center, right bottom, etc. */
+            /* Add more styling as needed */
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            /* Set text color to be visible on the background */
+            color: #fff;
+            height:100vh;
+        }
+        .button-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0); /* Semi-transparent black background */
+            text-align: center;
+            padding: 10px;
+        }
+            .button-container button {
+                margin: 100px 50px;
+                padding: 10px 20px;
+                font-size: 20px;
+                color: #fff;
+                background-color: #EC3C16; /* Green color, you can change it */
+                border: 1px groove;
+                border-radius: 0px;
+                cursor: pointer;
+                transition: transform 0.3s ease-in-out;
+            }
+                .button-container button:hover {
+                    transform: scale(1.5);background-color:red;color:yellow;
+                }
+        #logo {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 100px; /* Adjust the width as needed */
+            height: auto; /* Maintain aspect ratio */
+            border-radius: 50px;
+            transition: transform 0.3s ease-in-out;
+        }
+            #logo:hover {
+                transform: scale(1.5);
+                background-color: red;
+                color: yellow;
+            }
+
+    </style>
+   
+
+</head>
+<body>
+    <a href="HTMLPage2.html">
+        <img id="logo" src="logo.jpg" alt="Your Restaurant Logo">
+    </a>
+    <div class="button-container">
+        <button onclick="window.location.href='HTMLPage2.html'">Order Now</button>
+     
+    </div>
+
+</body>
+</html>
